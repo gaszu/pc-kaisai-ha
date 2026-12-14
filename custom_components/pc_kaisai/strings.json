@@ -1,0 +1,82 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PC Kaisai",
+        "description": "Choose existing Home Assistant entities and enter the exact CT200 preset names.",
+        "data": {
+          "heat_pump_relay": "Heat pump relay",
+          "boiler_relay": "Boiler relay",
+          "thermostat": "Bosch CT200 thermostat",
+          "heat_pump_power": "Heat pump electrical input (W or kW)",
+          "boiler_modulation": "Bosch burner modulation (%)",
+          "boiler_pump_modulation": "Bosch circulation pump modulation (%)",
+          "boiler_power": "Boiler power (optional)",
+          "compressor_frequency": "Compressor frequency (optional)",
+          "heat_pump_mode": "Heat pump operating mode (optional)",
+          "outdoor_temperature": "Outdoor temperature (optional)",
+          "supply_temperature": "Supply temperature (optional)",
+          "return_temperature": "Return temperature (optional)",
+          "heat_pump_energy": "Heat pump energy use (optional)",
+          "heat_pump_preset": "CT200 preset name for heat pump",
+          "boiler_preset": "CT200 preset name for boiler",
+          "heat_pump_stop_w": "Heat pump stop threshold (W)",
+          "observation_timeout": "Shutdown confirmation timeout (s)",
+          "measurement_max_age": "Maximum measurement age (s)"
+        }
+      },
+      "reconfigure": {
+        "title": "PC Kaisai",
+        "description": "Update the entity assignments or PC Kaisai controller settings.",
+        "data": {
+          "heat_pump_relay": "Heat pump relay",
+          "boiler_relay": "Boiler relay",
+          "thermostat": "Bosch CT200 thermostat",
+          "heat_pump_power": "Heat pump electrical input (W or kW)",
+          "boiler_modulation": "Bosch burner modulation (%)",
+          "boiler_pump_modulation": "Bosch circulation pump modulation (%)",
+          "boiler_power": "Boiler power (optional)",
+          "compressor_frequency": "Compressor frequency (optional)",
+          "heat_pump_mode": "Heat pump operating mode (optional)",
+          "outdoor_temperature": "Outdoor temperature (optional)",
+          "supply_temperature": "Supply temperature (optional)",
+          "return_temperature": "Return temperature (optional)",
+          "heat_pump_energy": "Heat pump energy use (optional)",
+          "heat_pump_preset": "CT200 preset name for heat pump",
+          "boiler_preset": "CT200 preset name for boiler",
+          "heat_pump_stop_w": "Heat pump stop threshold (W)",
+          "observation_timeout": "Shutdown confirmation timeout (s)",
+          "measurement_max_age": "Maximum measurement age (s)"
+        }
+      }
+    },
+    "error": {
+      "duplicate_relay": "Select a separate relay for each heat source.",
+      "duplicate_modulation": "Select separate sensors for the burner and the circulation pump.",
+      "unknown_preset": "Enter a preset name from the CT200 thermostat's list."
+    },
+    "abort": {
+      "single_instance_allowed": "PC Kaisai is already configured.",
+      "reconfigure_successful": "PC Kaisai settings saved."
+    }
+  },
+  "services": {
+    "select_source": {
+      "name": "Select the heat source",
+      "description": "Starts a controlled changeover and checks that the previous heat source has stopped.",
+      "fields": {
+        "source": {
+          "name": "Heat source"
+        }
+      }
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "heat_pump": "Heat pump",
+        "gas_boiler": "Gas boiler"
+      }
+    }
+  }
+}

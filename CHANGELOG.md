@@ -1,0 +1,8 @@
+# Zmiany
+
+## 0.1.0
+
+- Pierwszy panel Home Assistant dla pompy ciepła Kaisai i kotła Bosch CT200.
+- Konfiguracja encji, programów CT200 oraz parametrów oczekiwania w interfejsie Home Assistant.
+- Kontrolowane przełączanie źródła po potwierdzeniu zatrzymania poprzedniego źródła i odczycie przekaźnika.
+- Akcja `pc_kaisai.select_source` dla automatyzacji.

@@ -1,0 +1,82 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PC Kaisai",
+        "description": "Wybierz encje Home Assistant i wpisz dokładne nazwy programów CT200.",
+        "data": {
+          "heat_pump_relay": "Przekaźnik pompy ciepła",
+          "boiler_relay": "Przekaźnik kotła",
+          "thermostat": "Sterownik Bosch CT200",
+          "heat_pump_power": "Chwilowy pobór pompy ciepła (W lub kW)",
+          "boiler_modulation": "Modulacja palnika Bosch (%)",
+          "boiler_pump_modulation": "Modulacja pompy obiegowej Bosch (%)",
+          "boiler_power": "Chwilowa moc kotła (opcjonalna)",
+          "compressor_frequency": "Częstotliwość sprężarki (opcjonalna)",
+          "heat_pump_mode": "Tryb pracy pompy ciepła (opcjonalny)",
+          "outdoor_temperature": "Temperatura zewnętrzna (opcjonalna)",
+          "supply_temperature": "Temperatura zasilania (opcjonalna)",
+          "return_temperature": "Temperatura powrotu (opcjonalna)",
+          "heat_pump_energy": "Energia pobrana przez pompę ciepła (opcjonalna)",
+          "heat_pump_preset": "Nazwa programu CT200 dla pompy ciepła",
+          "boiler_preset": "Nazwa programu CT200 dla kotła",
+          "heat_pump_stop_w": "Próg zatrzymania pompy ciepła (W)",
+          "observation_timeout": "Czas oczekiwania na zatrzymanie (s)",
+          "measurement_max_age": "Maksymalny wiek pomiaru (s)"
+        }
+      },
+      "reconfigure": {
+        "title": "PC Kaisai",
+        "description": "Zmień encje lub parametry sterowania PC Kaisai.",
+        "data": {
+          "heat_pump_relay": "Przekaźnik pompy ciepła",
+          "boiler_relay": "Przekaźnik kotła",
+          "thermostat": "Sterownik Bosch CT200",
+          "heat_pump_power": "Chwilowy pobór pompy ciepła (W lub kW)",
+          "boiler_modulation": "Modulacja palnika Bosch (%)",
+          "boiler_pump_modulation": "Modulacja pompy obiegowej Bosch (%)",
+          "boiler_power": "Chwilowa moc kotła (opcjonalna)",
+          "compressor_frequency": "Częstotliwość sprężarki (opcjonalna)",
+          "heat_pump_mode": "Tryb pracy pompy ciepła (opcjonalny)",
+          "outdoor_temperature": "Temperatura zewnętrzna (opcjonalna)",
+          "supply_temperature": "Temperatura zasilania (opcjonalna)",
+          "return_temperature": "Temperatura powrotu (opcjonalna)",
+          "heat_pump_energy": "Energia pobrana przez pompę ciepła (opcjonalna)",
+          "heat_pump_preset": "Nazwa programu CT200 dla pompy ciepła",
+          "boiler_preset": "Nazwa programu CT200 dla kotła",
+          "heat_pump_stop_w": "Próg zatrzymania pompy ciepła (W)",
+          "observation_timeout": "Czas oczekiwania na zatrzymanie (s)",
+          "measurement_max_age": "Maksymalny wiek pomiaru (s)"
+        }
+      }
+    },
+    "error": {
+      "duplicate_relay": "Wybierz osobne przekaźniki dla obu źródeł.",
+      "duplicate_modulation": "Wybierz osobne czujniki palnika i pompy obiegowej.",
+      "unknown_preset": "Wpisz nazwę programu z listy programów sterownika CT200."
+    },
+    "abort": {
+      "single_instance_allowed": "Integracja PC Kaisai jest już skonfigurowana.",
+      "reconfigure_successful": "Zapisano konfigurację PC Kaisai."
+    }
+  },
+  "services": {
+    "select_source": {
+      "name": "Wybierz źródło ogrzewania",
+      "description": "Rozpoczyna kontrolowane przełączenie źródła i sprawdzanie zatrzymania poprzedniego źródła.",
+      "fields": {
+        "source": {
+          "name": "Źródło ogrzewania"
+        }
+      }
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "heat_pump": "Pompa ciepła",
+        "gas_boiler": "Kocioł gazowy"
+      }
+    }
+  }
+}

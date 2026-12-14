@@ -1,0 +1,10 @@
+select_source:
+  fields:
+    source:
+      required: true
+      selector:
+        select:
+          translation_key: source
+          options:
+            - heat_pump
+            - gas_boiler
