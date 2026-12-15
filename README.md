@@ -6,10 +6,18 @@ Wymagany Home Assistant Core **2025.12.0 lub nowszy**. Integracja jest dostępna
 
 ## Instalacja
 
-1. W HACS otwórz menu **Repozytoria niestandardowe**. Dodaj [gaszu/pc-kaisai-ha](https://github.com/gaszu/pc-kaisai-ha) jako **Integrację**.
-2. Pobierz **PC Kaisai** i uruchom ponownie Home Assistant.
-3. Przejdź do **Ustawienia → Urządzenia oraz usługi → Dodaj integrację** i wybierz **PC Kaisai**.
-4. Wybierz encje i wpisz dokładne nazwy programów CT200. Panel **PC Kaisai** pojawi się w menu bocznym.
+PC Kaisai jest dostępne jako repozytorium niestandardowe. Dodaj je z linku, aby pojawiło się w Twoim sklepie.
+
+<!-- ha-marketplace:exclude-start -->
+[Otwórz PC Kaisai w Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=gaszu&repository=pc-kaisai-ha&category=integration)
+
+- **Home Assistant 2026.11 i nowszy** – wybierz **Ustawienia → Marketplace → Dodaj z linku** i wpisz `gaszu/pc-kaisai-ha`. Jeśli Marketplace poprosi o typ, wybierz **Integracja**. Dodanie repozytorium wymaga połączenia Marketplace z GitHubem.
+- **Home Assistant 2025.12–2026.10** – wybierz w HACS **Repozytoria niestandardowe**. Dodaj `gaszu/pc-kaisai-ha` jako **Integrację**.
+<!-- ha-marketplace:exclude-end -->
+
+1. Otwórz kartę **PC Kaisai** i zainstaluj integrację. Uruchom ponownie Home Assistant, jeśli sklep o to poprosi.
+2. Przejdź do **Ustawienia → Urządzenia oraz usługi → Dodaj integrację** i wybierz **PC Kaisai**.
+3. Wybierz encje i wpisz dokładne nazwy programów CT200. Panel **PC Kaisai** pojawi się w menu bocznym administratora.
 
 Alternatywnie pobierz [paczkę wydania](https://github.com/gaszu/pc-kaisai-ha/releases/latest), rozpakuj ją bezpośrednio w katalogu konfiguracji Home Assistant i uruchom ponownie Home Assistant. Po rozpakowaniu plik manifestu powinien znajdować się pod ścieżką `custom_components/pc_kaisai/manifest.json`. Krok dodania integracji jest taki sam. Ustawienia zapisują się w Home Assistant.
 
