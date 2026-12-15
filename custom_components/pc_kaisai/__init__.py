@@ -15,7 +15,7 @@ from .const import DEFAULTS, DOMAIN, PANEL_MODULE, PANEL_PATH, SOURCES, STATIC_P
 from .dashboard import register_dashboard
 from .runtime import Runtime
 
-PANEL_URL = f"{STATIC_PATH}/panel.js?v=0.2.0"
+PANEL_URL = f"{STATIC_PATH}/panel.js?v=0.2.1"
 
 
 class Hub:
@@ -25,12 +25,13 @@ class Hub:
 
     def __init__(self) -> None:
         self.listeners = set()
+        self.entry_id: str | None = None
         self.remove_dashboard: Callable[[], None] | None = None
 
     @callback
     def snapshot(self):
         return {"configured": False} if self.runtime is None else {
-            "configured": True, **self.runtime.status()
+            "configured": True, "entry_id": self.entry_id, **self.runtime.status()
         }
 
     @callback
@@ -79,12 +80,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 sidebar_icon="mdi:heat-pump",
                 module_url=PANEL_URL,
                 require_admin=True,
-                config_panel_domain=DOMAIN,
             )
     except Exception:
         await runtime.close()
         raise
     hub.runtime = runtime
+    hub.entry_id = entry.entry_id
     runtime.subscribe(hub.changed)
     hub.changed()
     return True
@@ -96,6 +97,7 @@ async def async_unload_entry(hass: HomeAssistant, _entry: ConfigEntry) -> bool:
     if hub.runtime:
         await hub.runtime.close()
     hub.runtime = None
+    hub.entry_id = None
     hub.changed()
     if hub.remove_dashboard:
         hub.remove_dashboard()

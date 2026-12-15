@@ -1,5 +1,10 @@
 # Zmiany
 
+## 0.2.1
+
+- Przycisk **Ustawienia** otwiera formularz edycji konfiguracji w panelu PC Kaisai.
+- Usunięto kafel ustawień Home Assistant odsyłający do ekranu sterowania.
+
 ## 0.2.0
 
 - Panel integracji może wyświetlać istniejący widok PC Kaisai z lokalnego Home Assistant, wraz ze schematem, wykresami, pomiarami i nastawami.

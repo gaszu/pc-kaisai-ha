@@ -8,7 +8,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.json import json_bytes, json_fragment
 
-from .const import DOMAIN, PANEL_PATH, RELAY_ROLES
+from .const import PANEL_PATH, RELAY_ROLES
 from .dashboard_view import CONTROL_CARD, DEFAULT_SOURCE_VIEW, parse_view_location, project_view
 
 
@@ -90,7 +90,7 @@ async def register_dashboard(hass: HomeAssistant, config: dict, module_url: str)
     try:
         frontend.async_register_built_in_panel(
             hass, "lovelace", frontend_url_path=PANEL_PATH, sidebar_title="PC Kaisai",
-            sidebar_icon="mdi:heat-pump", require_admin=True, config_panel_domain=DOMAIN,
+            sidebar_icon="mdi:heat-pump", require_admin=True,
             config={"mode": dashboard.mode},
         )
     except Exception:

@@ -1,3 +1,5 @@
+import { SettingsDialog } from "./settings.js?v=0.2.1";
+
 const sources = {
   heat_pump: { title: "Pompa ciepła", brand: "Kaisai", icon: "mdi:heat-pump",
     roles: ["heat_pump_power", "heat_pump_energy", "compressor_frequency", "heat_pump_mode",
@@ -52,7 +54,25 @@ const styles = `
   header { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:22px; }
   .heading { display:flex; align-items:center; gap:6px; min-width:0; }
   h1,h2,p { margin:0; } h1 { font-size:clamp(24px,4vw,36px); } h2 { font-size:18px; }
-  a { color:#bcd8ff; }
+  .settings-trigger { color:#bcd8ff; padding:8px 13px; border:1px solid #53667c; border-radius:9px;
+    background:#202d42; cursor:pointer; }
+  .settings-trigger:disabled { opacity:.62; cursor:default; }
+  .settings-dialog { width:min(660px,calc(100vw - 24px)); max-height:calc(100dvh - 24px);
+    padding:22px; color:#f0f3ff; border:1px solid #53667c; border-radius:16px;
+    background:linear-gradient(145deg,#25334b,#1b2539); }
+  .settings-dialog::backdrop { background:#08101bcc; }
+  .settings-dialog p { margin:10px 0; color:#d5dced; }
+  .settings-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  .settings-fields label { display:grid; gap:5px; align-content:start; }
+  .settings-fields input { min-width:0; color:inherit; font:inherit; background:#142036;
+    padding:8px; border:1px solid #69788f; border-radius:7px; color-scheme:dark; }
+  .settings-fields input[aria-invalid="true"] { border-color:#ffb36b; }
+  .settings-fields small { color:#d5dced; }
+  .settings-dialog footer { display:flex; justify-content:flex-end; gap:10px; margin-top:18px; }
+  .settings-dialog footer button { padding:8px 13px; border:1px solid #69788f;
+    border-radius:8px; background:#26364b; cursor:pointer; }
+  .settings-dialog footer .settings-save { background:#15585b; }
+  .settings-dialog footer button:disabled { opacity:.6; cursor:default; }
   .card { margin-bottom:16px; padding:20px; border:1px solid #49556b; border-radius:17px;
     background:linear-gradient(145deg,#222d42,#192236); box-shadow:0 12px 32px #10121e55; }
   .status p { margin-top:7px; color:#c5cde3; line-height:1.55; }
@@ -85,7 +105,7 @@ const styles = `
   :host([compact]) ha-menu-button { display:none; }
   :host([compact]) .detail { margin:12px 0 0; }
   :host([compact]) .values { grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); }
-  @media(max-width:620px) { .controls,.values { grid-template-columns:1fr; } header { align-items:flex-start; } }
+  @media(max-width:620px) { .controls,.values,.settings-fields { grid-template-columns:1fr; } header { align-items:flex-start; } }
 `;
 
 const numberFormat = new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 2 });
@@ -129,9 +149,12 @@ class PCKaisaiPanel extends HTMLElement {
     this.menu = element("ha-menu-button");
     this.panelTitle = element("h1", "PC Kaisai");
     heading.append(this.menu, this.panelTitle);
-    const config = element("a", "Ustawienia");
-    config.href = "/config/integrations/integration/pc_kaisai";
-    header.append(heading, config);
+    this.settings = new SettingsDialog(() => this._hass);
+    this.settingsButton = element("button", "Ustawienia", "settings-trigger");
+    this.settingsButton.type = "button";
+    this.settingsButton.disabled = true;
+    this.settingsButton.addEventListener("click", () => this.settings.open(this.entryId));
+    header.append(heading, this.settingsButton);
 
     this.status = element("section", null, "card status");
     this.status.setAttribute("aria-live", "polite");
@@ -164,7 +187,7 @@ class PCKaisaiPanel extends HTMLElement {
     this.detail.append(this.detailTitle, this.values, this.detailEmpty);
     main.append(header, this.status, this.controls, this.detail);
     page.append(main);
-    this.shadowRoot.append(style, page);
+    this.shadowRoot.append(style, page, this.settings.element);
     this.detail.hidden = true;
     this.controls.style.display = "none";
   }
@@ -177,7 +200,10 @@ class PCKaisaiPanel extends HTMLElement {
 
   set narrow(narrow) { this.menu.narrow = narrow; }
   connectedCallback() { if (this._hass) this.connect(); }
-  disconnectedCallback() { this.disconnect(); }
+  disconnectedCallback() {
+    this.settings.close();
+    this.disconnect();
+  }
 
   disconnect() {
     this.subscription?.then((unsubscribe) => unsubscribe()).catch(() => {});
@@ -214,6 +240,8 @@ class PCKaisaiPanel extends HTMLElement {
   }
 
   render(data) {
+    this.entryId = data?.entry_id;
+    this.settingsButton.disabled = !this.entryId;
     this.controls.style.display = data?.configured ? "" : "none";
     this.detail.hidden = !data?.configured;
     if (!data?.configured) {
