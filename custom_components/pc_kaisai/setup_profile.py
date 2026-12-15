@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from .const import ENTITY_ROLES
+from .dashboard_view import parse_view_location
 
 SETUP_PROFILE = "pc_kaisai_setup.json"
 PRESET_FIELDS = ("heat_pump_preset", "boiler_preset")
@@ -28,4 +29,7 @@ def load_suggestions(path: Path, entity_ids: Collection[str]) -> dict[str, str]:
         value = profile.get(field)
         if isinstance(value, str) and value.strip():
             suggestions[field] = value
+    view = profile.get("source_dashboard_view")
+    if isinstance(view, str) and (not view.strip() or parse_view_location(view)):
+        suggestions["source_dashboard_view"] = view
     return suggestions

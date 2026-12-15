@@ -23,6 +23,10 @@ Alternatywnie pobierz [paczkę wydania](https://github.com/gaszu/pc-kaisai-ha/re
 
 ## Pierwsza konfiguracja
 
+Jeśli masz już własny widok PC Kaisai w Home Assistant, integracja otworzy go z menu bocznego **PC Kaisai**. Pole **Ścieżka widoku instalacji** domyślnie wskazuje `lovelace/pc-kaisai`. Wpisz inną lokalną ścieżkę w formacie `panel/widok`, jeśli widok znajduje się gdzie indziej. Puste pole włącza podstawowy panel integracji.
+
+Widok instalacji zachowuje lokalny motyw oraz karty, schemat, wykresy, pomiary i nastawy z wybranego widoku. Karta sterowania integracji znajduje się na górze. Gdy układ odpowiada wcześniejszemu widokowi PC Kaisai, karta przejmuje miejsce poprzedniego komunikatu i przycisków wyboru źródła, a powiązane pomiary pozostają na swoich miejscach. Edycje wykonuj w oryginalnym widoku Home Assistant. Projekt używa kart niestandardowych już zainstalowanych na tej samej instancji.
+
 | Rola | Wymagana encja |
 | --- | --- |
 | Zezwolenie na pracę pompy ciepła | Osobny przełącznik `switch` |

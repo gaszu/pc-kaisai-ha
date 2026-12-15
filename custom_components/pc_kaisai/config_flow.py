@@ -7,7 +7,8 @@ import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.helpers import selector
 
-from .const import DEFAULTS, DOMAIN, ENTITY_ROLES, REQUIRED_ROLES
+from .const import DEFAULTS, DOMAIN, ENTITY_ROLES, PANEL_PATH, REQUIRED_ROLES
+from .dashboard_view import DEFAULT_SOURCE_VIEW, parse_view_location
 from .setup_profile import PRESET_FIELDS, SETUP_PROFILE, load_suggestions
 
 
@@ -38,6 +39,11 @@ class PCConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         current = dict(entry.data) if entry else (suggestions or {})
         if user_input is not None:
             current = user_input
+            location = user_input.get("source_dashboard_view", DEFAULT_SOURCE_VIEW)
+            if location.strip():
+                parsed = parse_view_location(location)
+                if parsed is None or parsed[0] == PANEL_PATH:
+                    errors["source_dashboard_view"] = "invalid_view_path"
             if user_input["heat_pump_relay"] == user_input["boiler_relay"]:
                 errors["boiler_relay"] = "duplicate_relay"
             if user_input["boiler_modulation"] == user_input["boiler_pump_modulation"]:
@@ -61,6 +67,9 @@ class PCConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             )
         for key in PRESET_FIELDS:
             fields[vol.Required(key, default=DEFAULTS[key])] = selector.TextSelector()
+        fields[vol.Optional("source_dashboard_view", default=DEFAULT_SOURCE_VIEW)] = (
+            selector.TextSelector()
+        )
         for key, minimum, maximum in (
             ("heat_pump_stop_w", 1, 1000),
             ("observation_timeout", 30, 3600),

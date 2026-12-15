@@ -4,11 +4,11 @@
   "categories": ["climate.thermostats_heating"],
   "codeowners": ["@gaszu"],
   "config_flow": true,
-  "dependencies": ["frontend", "http", "panel_custom", "websocket_api"],
+  "dependencies": ["frontend", "http", "lovelace", "panel_custom", "websocket_api"],
   "documentation": "https://github.com/gaszu/pc-kaisai-ha",
   "integration_type": "service",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/gaszu/pc-kaisai-ha/issues",
   "requirements": [],
-  "version": "0.1.2"
+  "version": "0.2.0"
 }

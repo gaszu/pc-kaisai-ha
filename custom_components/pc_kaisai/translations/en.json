@@ -22,7 +22,11 @@
           "boiler_preset": "CT200 preset name for boiler",
           "heat_pump_stop_w": "Heat pump stop threshold (W)",
           "observation_timeout": "Shutdown confirmation timeout (s)",
-          "measurement_max_age": "Maximum measurement age (s)"
+          "measurement_max_age": "Maximum measurement age (s)",
+          "source_dashboard_view": "Installation dashboard view path"
+        },
+        "data_description": {
+          "source_dashboard_view": "Local view path in dashboard/view format. Leave it empty to use the standard panel."
         }
       },
       "reconfigure": {
@@ -46,14 +50,19 @@
           "boiler_preset": "CT200 preset name for boiler",
           "heat_pump_stop_w": "Heat pump stop threshold (W)",
           "observation_timeout": "Shutdown confirmation timeout (s)",
-          "measurement_max_age": "Maximum measurement age (s)"
+          "measurement_max_age": "Maximum measurement age (s)",
+          "source_dashboard_view": "Installation dashboard view path"
+        },
+        "data_description": {
+          "source_dashboard_view": "Local view path in dashboard/view format. Leave it empty to use the standard panel."
         }
       }
     },
     "error": {
       "duplicate_relay": "Select a separate relay for each heat source.",
       "duplicate_modulation": "Select separate sensors for the burner and the circulation pump.",
-      "unknown_preset": "Enter a preset name from the CT200 thermostat's list."
+      "unknown_preset": "Enter a preset name from the CT200 thermostat's list.",
+      "invalid_view_path": "Enter a local view path in dashboard/view format."
     },
     "abort": {
       "single_instance_allowed": "PC Kaisai is already configured.",

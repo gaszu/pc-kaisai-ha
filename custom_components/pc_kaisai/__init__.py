@@ -1,5 +1,6 @@
 """Home Assistant entry points for the PC Kaisai controller."""
 
+from collections.abc import Callable
 from pathlib import Path
 
 import voluptuous as vol
@@ -11,7 +12,10 @@ from homeassistant.core import HomeAssistant, ServiceCall, callback
 from homeassistant.exceptions import HomeAssistantError, Unauthorized
 
 from .const import DEFAULTS, DOMAIN, PANEL_MODULE, PANEL_PATH, SOURCES, STATIC_PATH
+from .dashboard import register_dashboard
 from .runtime import Runtime
+
+PANEL_URL = f"{STATIC_PATH}/panel.js?v=0.2.0"
 
 
 class Hub:
@@ -21,6 +25,7 @@ class Hub:
 
     def __init__(self) -> None:
         self.listeners = set()
+        self.remove_dashboard: Callable[[], None] | None = None
 
     @callback
     def snapshot(self):
@@ -64,16 +69,18 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hub = hass.data[DOMAIN]
     runtime = Runtime(hass, {**DEFAULTS, **entry.data})
     try:
-        await panel_custom.async_register_panel(
-            hass,
-            frontend_url_path=PANEL_PATH,
-            webcomponent_name=PANEL_MODULE,
-            sidebar_title="PC Kaisai",
-            sidebar_icon="mdi:heat-pump",
-            module_url=f"{STATIC_PATH}/panel.js?v=0.1.2",
-            require_admin=True,
-            config_panel_domain=DOMAIN,
-        )
+        hub.remove_dashboard = await register_dashboard(hass, runtime.config, PANEL_URL)
+        if hub.remove_dashboard is None:
+            await panel_custom.async_register_panel(
+                hass,
+                frontend_url_path=PANEL_PATH,
+                webcomponent_name=PANEL_MODULE,
+                sidebar_title="PC Kaisai",
+                sidebar_icon="mdi:heat-pump",
+                module_url=PANEL_URL,
+                require_admin=True,
+                config_panel_domain=DOMAIN,
+            )
     except Exception:
         await runtime.close()
         raise
@@ -90,6 +97,9 @@ async def async_unload_entry(hass: HomeAssistant, _entry: ConfigEntry) -> bool:
         await hub.runtime.close()
     hub.runtime = None
     hub.changed()
+    if hub.remove_dashboard:
+        hub.remove_dashboard()
+        hub.remove_dashboard = None
     frontend.async_remove_panel(hass, PANEL_PATH)
     return True
 

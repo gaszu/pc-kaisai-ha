@@ -22,7 +22,11 @@
           "boiler_preset": "Nazwa programu CT200 dla kotła",
           "heat_pump_stop_w": "Próg zatrzymania pompy ciepła (W)",
           "observation_timeout": "Czas oczekiwania na zatrzymanie (s)",
-          "measurement_max_age": "Maksymalny wiek pomiaru (s)"
+          "measurement_max_age": "Maksymalny wiek pomiaru (s)",
+          "source_dashboard_view": "Ścieżka widoku instalacji"
+        },
+        "data_description": {
+          "source_dashboard_view": "Ścieżka lokalnego widoku w formacie panel/widok. Puste pole włącza podstawowy panel."
         }
       },
       "reconfigure": {
@@ -46,14 +50,19 @@
           "boiler_preset": "Nazwa programu CT200 dla kotła",
           "heat_pump_stop_w": "Próg zatrzymania pompy ciepła (W)",
           "observation_timeout": "Czas oczekiwania na zatrzymanie (s)",
-          "measurement_max_age": "Maksymalny wiek pomiaru (s)"
+          "measurement_max_age": "Maksymalny wiek pomiaru (s)",
+          "source_dashboard_view": "Ścieżka widoku instalacji"
+        },
+        "data_description": {
+          "source_dashboard_view": "Ścieżka lokalnego widoku w formacie panel/widok. Puste pole włącza podstawowy panel."
         }
       }
     },
     "error": {
       "duplicate_relay": "Wybierz osobne przekaźniki dla obu źródeł.",
       "duplicate_modulation": "Wybierz osobne czujniki palnika i pompy obiegowej.",
-      "unknown_preset": "Wpisz nazwę programu z listy programów sterownika CT200."
+      "unknown_preset": "Wpisz nazwę programu z listy programów sterownika CT200.",
+      "invalid_view_path": "Wpisz lokalną ścieżkę widoku w formacie panel/widok."
     },
     "abort": {
       "single_instance_allowed": "Integracja PC Kaisai jest już skonfigurowana.",

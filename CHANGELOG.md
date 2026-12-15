@@ -1,5 +1,10 @@
 # Zmiany
 
+## 0.2.0
+
+- Panel integracji może wyświetlać istniejący widok PC Kaisai z lokalnego Home Assistant, wraz ze schematem, wykresami, pomiarami i nastawami.
+- Sterowanie integracji działa również jako karta na górze tego widoku.
+
 ## 0.1.2
 
 - Kreator może podstawić encje i programy CT200 z lokalnego profilu przy pierwszej konfiguracji.

@@ -18,6 +18,10 @@ const labels = {
   boiler_pump_modulation: "Modulacja pompy obiegowej",
   boiler_power: "Moc kotła",
 };
+const compactRoles = {
+  heat_pump: ["heat_pump_mode", "heat_pump_power", "compressor_frequency"],
+  gas_boiler: ["boiler_modulation", "boiler_pump_modulation", "boiler_power"],
+};
 
 const messages = {
   relays_missing: "Sprawdź dostępność obu przekaźników w Home Assistant.",
@@ -74,6 +78,13 @@ const styles = `
     border-radius:10px; background:#142036a8; min-width:0; overflow-wrap:anywhere; }
   .reading span { color:#d7e0f2; display:block; font-size:12px; margin-bottom:5px; }
   .empty { color:#c5cde3; margin-top:12px; }
+  :host([compact]) .page { min-height:0; padding:0; background:none; }
+  :host([compact]) main { max-width:none; }
+  :host([compact]) header { margin-bottom:12px; }
+  :host([compact]) h1 { font-size:clamp(20px,3vw,26px); }
+  :host([compact]) ha-menu-button { display:none; }
+  :host([compact]) .detail { margin:12px 0 0; }
+  :host([compact]) .values { grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); }
   @media(max-width:620px) { .controls,.values { grid-template-columns:1fr; } header { align-items:flex-start; } }
 `;
 
@@ -93,6 +104,19 @@ function element(tag, value, className) {
   return node;
 }
 
+function waitingMessage(data) {
+  if (data.phase !== "waiting") return "";
+  const recent = (role) => {
+    const reading = data.readings[role];
+    const age = reading ? Date.now() / 1000 - reading.reported : Infinity;
+    return age <= data.measurement_max_age ? display(reading) : "Brak aktualnego odczytu";
+  };
+  if (data.requested === "heat_pump") {
+    return `Czekam na odczyty 0% dla palnika i pompy obiegowej Bosch. Palnik ${recent("boiler_modulation")}, pompa ${recent("boiler_pump_modulation")}.`;
+  }
+  return `Czekam na pobór pompy Kaisai poniżej ${data.heat_pump_stop_w} W. Odczyt ${recent("heat_pump_power")}.`;
+}
+
 class PCKaisaiPanel extends HTMLElement {
   constructor() {
     super();
@@ -103,7 +127,8 @@ class PCKaisaiPanel extends HTMLElement {
     const header = element("header");
     const heading = element("div", null, "heading");
     this.menu = element("ha-menu-button");
-    heading.append(this.menu, element("h1", "PC Kaisai"));
+    this.panelTitle = element("h1", "PC Kaisai");
+    heading.append(this.menu, this.panelTitle);
     const config = element("a", "Ustawienia");
     config.href = "/config/integrations/integration/pc_kaisai";
     header.append(heading, config);
@@ -201,11 +226,7 @@ class PCKaisaiPanel extends HTMLElement {
     const both = readings.heat_pump_relay?.value === "on" && readings.boiler_relay?.value === "on";
     const known = ["heat_pump_relay", "boiler_relay"]
       .every((role) => ["on", "off"].includes(readings[role]?.value));
-    const waiting = data.phase === "waiting"
-      ? (data.requested === "heat_pump"
-        ? "Oczekujemy na świeże odczyty 0% dla palnika i pompy obiegowej Bosch."
-        : `Oczekujemy na świeży odczyt poboru pompy Kaisai poniżej ${data.heat_pump_stop_w} W.`)
-      : "";
+    const waiting = waitingMessage(data);
     const actual = both ? "Oba przekaźniki są włączone."
       : !known ? "Stan przekaźników jest nieznany."
         : data.active ? `Wybrane źródło: ${sources[data.active].title}.`
@@ -229,7 +250,8 @@ class PCKaisaiPanel extends HTMLElement {
     const info = sources[source];
     this.detail.dataset.source = source || "";
     this.detailTitle.textContent = info ? `Pomiary · ${info.title}` : "Pomiary";
-    const roles = info ? info.roles.filter((role) => data.entities[role]) : [];
+    const visibleRoles = this.hasAttribute("compact") ? compactRoles[source] : info?.roles;
+    const roles = (visibleRoles || []).filter((role) => data.entities[role]);
     if (this.renderedSource !== source || this.renderedRoles !== roles.join(",")) {
       this.renderedSource = source;
       this.renderedRoles = roles.join(",");
@@ -259,3 +281,17 @@ class PCKaisaiPanel extends HTMLElement {
 }
 
 if (!customElements.get("pc-kaisai-panel")) customElements.define("pc-kaisai-panel", PCKaisaiPanel);
+
+class PCKaisaiControlCard extends PCKaisaiPanel {
+  setConfig() {
+    this.setAttribute("compact", "");
+    this.panelTitle.textContent = "Przełączanie ogrzewania";
+  }
+
+  getCardSize() { return 5; }
+  getGridOptions() { return { columns: 12, rows: "auto" }; }
+}
+
+if (!customElements.get("pc-kaisai-control-card")) {
+  customElements.define("pc-kaisai-control-card", PCKaisaiControlCard);
+}
