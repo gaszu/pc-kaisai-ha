@@ -1,5 +1,9 @@
 # Zmiany
 
+## 0.1.2
+
+- Kreator może podstawić encje i programy CT200 z lokalnego profilu przy pierwszej konfiguracji.
+
 ## 0.1.1
 
 - Ikona integracji i kategoria ogrzewania w metadanych Home Assistant Marketplace.

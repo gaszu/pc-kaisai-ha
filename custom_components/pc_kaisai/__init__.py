@@ -70,7 +70,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             webcomponent_name=PANEL_MODULE,
             sidebar_title="PC Kaisai",
             sidebar_icon="mdi:heat-pump",
-            module_url=f"{STATIC_PATH}/panel.js?v=0.1.1",
+            module_url=f"{STATIC_PATH}/panel.js?v=0.1.2",
             require_admin=True,
             config_panel_domain=DOMAIN,
         )

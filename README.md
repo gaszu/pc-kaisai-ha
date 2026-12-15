@@ -34,6 +34,23 @@ Alternatywnie pobierz [paczkę wydania](https://github.com/gaszu/pc-kaisai-ha/re
 
 Dla obu przełączników stan `on` musi oznaczać zezwolenie na pracę. Wejścia muszą odpowiadać rzeczywistym stanom instalacji. Domyślne nazwy programów to `Program10p` dla pompy ciepła i `Pokój tv` dla kotła. Wpisz nazwy dokładnie tak, jak pokazuje je Twoja encja termostatu. Dodatkowo można przypisać temperatury, energię pobraną, częstotliwość sprężarki, tryb pracy pompy i moc kotła.
 
+Przy migracji można wcześniej zapisać lokalny profil `pc_kaisai_setup.json` w katalogu konfiguracji Home Assistant. Przy pierwszym otwarciu kreatora plik podstawi dostępne encje i nazwy programów CT200. Sprawdź wartości w formularzu przed zapisem. Kreator działa również bez pliku, a zapisana konfiguracja jest edytowalna w ustawieniach integracji.
+
+Przykład lokalnego profilu z fikcyjnymi encjami
+
+```json
+{
+  "heat_pump_relay": "switch.zezwolenie_pompy",
+  "boiler_relay": "switch.zezwolenie_kotla",
+  "thermostat": "climate.sterownik_bosch",
+  "heat_pump_power": "sensor.pobor_pompy",
+  "boiler_modulation": "sensor.modulacja_palnika",
+  "boiler_pump_modulation": "sensor.modulacja_pompy_kotla",
+  "heat_pump_preset": "Program10p",
+  "boiler_preset": "Pokój tv"
+}
+```
+
 ## Co się dzieje po wybraniu źródła
 
 - **Pompa ciepła** – integracja wyłącza zezwolenie kotła i ustawia program CT200 dla pompy. Czeka na osobne odczyty **0% modulacji palnika** i **0% modulacji pompy obiegowej Bosch**, otrzymane po wykonaniu poleceń.

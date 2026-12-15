@@ -1,11 +1,14 @@
 """Configure the Home Assistant entities used by the heating controller."""
 
+from pathlib import Path
+
 import voluptuous as vol
 
 from homeassistant import config_entries
 from homeassistant.helpers import selector
 
 from .const import DEFAULTS, DOMAIN, ENTITY_ROLES, REQUIRED_ROLES
+from .setup_profile import PRESET_FIELDS, SETUP_PROFILE, load_suggestions
 
 
 class PCConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -16,14 +19,23 @@ class PCConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_user(self, user_input=None):
         if self._async_current_entries():
             return self.async_abort(reason="single_instance_allowed")
-        return await self._form("user", None, user_input)
+        suggestions = {}
+        if user_input is None:
+            # Keep site-specific entity IDs local. The profile only seeds the
+            # first form and cannot update a saved entry or send a command.
+            suggestions = await self.hass.async_add_executor_job(
+                load_suggestions,
+                Path(self.hass.config.path(SETUP_PROFILE)),
+                set(self.hass.states.async_entity_ids()),
+            )
+        return await self._form("user", None, user_input, suggestions)
 
     async def async_step_reconfigure(self, user_input=None):
         return await self._form("reconfigure", self._get_reconfigure_entry(), user_input)
 
-    async def _form(self, step, entry, user_input):
+    async def _form(self, step, entry, user_input, suggestions=None):
         errors = {}
-        current = dict(entry.data) if entry else {}
+        current = dict(entry.data) if entry else (suggestions or {})
         if user_input is not None:
             current = user_input
             if user_input["heat_pump_relay"] == user_input["boiler_relay"]:
@@ -32,7 +44,7 @@ class PCConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 errors["boiler_pump_modulation"] = "duplicate_modulation"
             thermostat = self.hass.states.get(user_input["thermostat"])
             presets = thermostat.attributes.get("preset_modes") if thermostat else None
-            for key in ("heat_pump_preset", "boiler_preset"):
+            for key in PRESET_FIELDS:
                 name = user_input[key]
                 if not name.strip() or (presets and name not in presets):
                     errors[key] = "unknown_preset"
@@ -47,7 +59,7 @@ class PCConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             fields[marker(role)] = selector.EntitySelector(
                 selector.EntitySelectorConfig(domain=domain)
             )
-        for key in ("heat_pump_preset", "boiler_preset"):
+        for key in PRESET_FIELDS:
             fields[vol.Required(key, default=DEFAULTS[key])] = selector.TextSelector()
         for key, minimum, maximum in (
             ("heat_pump_stop_w", 1, 1000),
