@@ -6,9 +6,9 @@ Wymagany Home Assistant Core **2025.12.0 lub nowszy**. Integracja jest dostępna
 
 ## Instalacja
 
-PC Kaisai jest dostępne jako repozytorium niestandardowe. Dodaj je z linku, aby pojawiło się w Twoim sklepie.
-
 <!-- ha-marketplace:exclude-start -->
+W Marketplace wyszukaj **PC Kaisai**. Jeśli integracja nie jest jeszcze dostępna w katalogu, możesz dodać jej repozytorium z linku.
+
 [Otwórz PC Kaisai w Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=gaszu&repository=pc-kaisai-ha&category=integration)
 
 - **Home Assistant 2026.11 i nowszy** – wybierz **Ustawienia → Marketplace → Dodaj z linku** i wpisz `gaszu/pc-kaisai-ha`. Jeśli Marketplace poprosi o typ, wybierz **Integracja**. Dodanie repozytorium wymaga połączenia Marketplace z GitHubem.

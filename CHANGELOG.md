@@ -1,5 +1,10 @@
 # Zmiany
 
+## 0.1.1
+
+- Ikona integracji i kategoria ogrzewania w metadanych Home Assistant Marketplace.
+- Walidacja integracji przez hassfest i walidator katalogu Marketplace.
+
 ## 0.1.0
 
 - Pierwszy panel Home Assistant dla pompy ciepła Kaisai i kotła Bosch CT200.
